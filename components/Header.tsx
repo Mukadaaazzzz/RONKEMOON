@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import SiteImage from "./SiteImage";
 
 const navigationGroups = [
   {
@@ -74,8 +73,7 @@ export default function Header() {
   return (
     <header ref={headerRef}>
       <Link className="brand" href="/" aria-label="RonkeMoon home" onClick={closeNavigation}>
-        <SiteImage className="brand-seal" width="34" height="34" src="/images/ronkemoon-seal.png" alt="" />
-        <span className="brand-name">RONKEMOON</span>
+        <img className="brand-logo" src="/images/new%20logg.png" alt="RonkeMoon" width="1536" height="512" />
       </Link>
       <button
         className="menu-button"

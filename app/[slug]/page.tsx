@@ -22,27 +22,28 @@ type PageSlug = (typeof pageSlugs)[number];
 
 const pageDetails: Record<
   PageSlug,
-  { eyebrow: string; title: string; titleAccent: string; description: string; image: string }
+  { eyebrow: string; title: string; titleAccent: string; titleAccentLine2?: string; description: string; image: string; useOriginalImage?: boolean }
 > = {
   community: {
     eyebrow: "THE RONKVERSE IS BETTER TOGETHER",
     title: "THE UNIVERSE NEEDS",
     titleAccent: "ITS EXPLORERS.",
     description: "One vision. Many possibilities. An evolving universe.",
-    image: "/images/curated/community-belonging.png",
+    image: "/images/grow.png",
   },
   experiences: {
     eyebrow: "FIND YOUR NEXT DISCOVERY",
-    title: "THE UNIVERSE",
+    title: "THE RONKEVERSE",
     titleAccent: "IS EXPANDING.",
     description: "One vision. Many possibilities. An evolving universe.",
-    image: "/images/exp1.png",
+    image: "/images/playpic.jpeg",
+    useOriginalImage: true,
   },
   "hall-of-ronke": {
-    eyebrow: "HONORING THE PEOPLE OF THE RONKVERSE",
+    eyebrow: "THE OFFICIAL LIVING ARCHIVE OF THE RONKEVERSE",
     title: "THE HALL",
     titleAccent: "OF RONKE.",
-    description: "The ideas, people, partnerships, and moments that shape our universe — curated as the story unfolds.",
+    description: "Achievements unlocked. History preserved. Entertainment shared.",
     image: "/images/curated/ronkverse-alliance.png",
   },
   holdings: {
@@ -54,9 +55,10 @@ const pageDetails: Record<
   },
   investors: {
     eyebrow: "INVEST IN THE VISION",
-    title: "BE PART OF",
-    titleAccent: "WHAT COMES NEXT.",
-    description: "Building tomorrow requires ambition, thoughtful collaboration, and the right people.",
+    title: "LET'S GIVE THE",
+    titleAccent: "UNIVERSE SOMETHING",
+    titleAccentLine2: "TO TALK ABOUT.",
+    description: "The most extraordinary opportunities begin where curiosity meets courage. Come explore what we're building.",
     image: "/images/curated/investors-capital.png",
   },
   notices: {
@@ -75,10 +77,12 @@ const pageDetails: Record<
   },
   ronkverse: {
     eyebrow: "BEYOND THE MOON",
-    title: "MORE THAN A",
-    titleAccent: "DESTINATION.",
+    title: "REALITY ENDS.",
+    titleAccent: "RONKEVERSE",
+    titleAccentLine2: "BEGINS.",
     description: "One vision. Many possibilities. An evolving universe.",
-    image: "/images/curated/ronkverse-cosmic.png",
+    image: "/images/xplore.jpeg",
+    useOriginalImage: true,
   },
 };
 
@@ -95,13 +99,29 @@ export const dynamicParams = false;
 function PageHero({ slug }: { slug: PageSlug }) {
   const page = pageDetails[slug];
   return (
-    <section className="page-hero">
+    <section className={`page-hero page-hero-${slug}`}>
       <p className="eyebrow"><i className="status-dot" /> {page.eyebrow}</p>
-      <h1>{page.title}<br /><span>{page.titleAccent}</span></h1>
+      <h1>
+        {page.title}<br />
+        <span>
+          {page.titleAccent}
+          {page.titleAccentLine2 ? <><br />{page.titleAccentLine2}</> : null}
+        </span>
+      </h1>
       <p>{page.description}</p>
       <span className="page-index">RONKEMOON / {slug.toUpperCase()}</span>
+      {slug === "hall-of-ronke" ? (
+        <div className="hall-hero-actions">
+          <Link className="button primary" href="#living-record">EXPLORE THE ARCHIVES <span aria-hidden="true">&rarr;</span></Link>
+          <Link className="text-link" href="#meme-depot">VISIT THE MEME DEPOT <span aria-hidden="true">&darr;</span></Link>
+        </div>
+      ) : null}
       <div className="page-hero-art">
-        <SiteImage src={page.image} alt={`${page.eyebrow} visual artwork`} loading="eager" />
+        {page.useOriginalImage ? (
+          <img src={page.image} alt={`${page.eyebrow} visual artwork`} loading="eager" decoding="async" />
+        ) : (
+          <SiteImage src={page.image} alt={`${page.eyebrow} visual artwork`} loading="eager" />
+        )}
         <span>RONKVERSE / {slug.toUpperCase()}</span>
       </div>
     </section>
@@ -115,10 +135,10 @@ function RonkverseContent() {
       <section className="section two-col">
         <div>
           <p className="eyebrow">A UNIVERSE DESIGNED TO EVOLVE</p>
-          <h2>BEYOND THE<br /><span>ORDINARY.</span></h2>
-          <p className="lead">Entertainment. Innovation. Community.</p>
-          <p>RonkeMoon represents a vision for an interconnected digital ecosystem. Our ambition is to develop meaningful products and experiences that can grow alongside the people who use them.</p>
-          <p>Rather than being defined by a single application or concept, the RonkVerse is designed to expand into new areas as opportunities emerge.</p>
+          <h2>BEAUTIFULLY<br /><span>CALCULATED CHAOS.</span></h2>
+          <p className="lead">Beyond Gaming. Beyond Blockchain. Beyond the Moon.</p>
+          <p>From interactive entertainment and evolving collectibles to innovative economic systems and real-world connections, RonkeMoon is laying the foundation for something far bigger than its name suggests.</p>
+          <p>The RonkeVerse is expanding, our ambitions are multiplying, and apparently, nobody remembered to install the brakes.</p>
         </div>
         <Universe small />
       </section>
@@ -152,8 +172,8 @@ function ExperiencesContent() {
     <section className="section">
       <div className="feature-experience">
         <div className="playing-cards" aria-hidden="true">
-          <div>A<span>01</span></div>
-          <div>K<span>02</span></div>
+          <img className="blackjack-card blackjack-card-bj1" src="/images/bj1.jpeg" alt="" loading="lazy" />
+          <img className="blackjack-card blackjack-card-bj2" src="/images/bj2.jpeg" alt="" loading="lazy" />
         </div>
         <div>
           <span className="pill">IN DEVELOPMENT</span>
@@ -172,49 +192,127 @@ function ExperiencesContent() {
       <div className="ronkets-feature">
         <SiteImage src="/images/pets3d.png" alt="3D Ronkets pets in the RonkVerse" />
         <div>
-          <p className="eyebrow">ANOTHER ORBIT / RONKETS</p>
-          <h3>MEET THE PETS OF THE RONKVERSE.</h3>
-          <p>A playful world of strange companions, bright personalities, and stories still waiting to be discovered.</p>
+          <p className="eyebrow">RONKETS</p>
+          <h3>THE RONKEVERSE WILDLIFE COLLECTION</h3>
+          <p className="lead">PERFECTLY IMPERFECT. UNIQUELY RONKET.</p>
+          <p>An extraordinary collection of cosmic companions with peculiar habits, colorful personalities, and absolutely no respect for the laws of nature.</p>
         </div>
       </div>
       <div className="future-block">
         <span className="eyebrow">CONCEPT &amp; PLANNING</span>
-        <h2>A DIFFERENT KIND<br /><span>OF HORIZON.</span></h2>
-        <p>Additional initiatives are being explored. More information will be shared as research, technical assessments, and development progress.</p>
-        <p>Some plans will be announced. Others will remain a mystery until the right moment.</p>
-        <Link className="button outline" href="/community">STAY IN THE LOOP &gt;</Link>
+        <h2>SOMETHING STIRS<br /><span>BEYOND THE MOON.</span></h2>
+        <p>Unidentified projects. Unexplained developments. Strange transmissions from the furthest reaches of the RonkeVerse.</p>
+        <p>Our exploration has uncovered something rather extraordinary. When the time is right, you'll understand why we've been so quiet.</p>
+        <Link className="button outline" href="/community">MONITOR TRANSMISSIONS →</Link>
       </div>
     </section>
   );
 }
 
 function HallOfRonkeContent() {
+  const memes = [
+    "flat_digital_artwork1.jpg",
+    "file_00000000febc81fd814f099e19b2f1a4.png",
+    "file_00000000e61481fda270295b1224d610.png",
+    "file_00000000e50081fd8658f2aee6f537e8.png",
+    "file_00000000e3d481fd9e3679788e7a3dd5.png",
+    "file_00000000db8c81fdbf0efeca612c3c14.png",
+    "file_00000000ccd081fdb8a9aacaa90e91d5.png",
+    "file_00000000a93081fd80b70a65d9abab50.png",
+    "file_00000000a39881fd97d7c9b59c9ff740.png",
+    "file_000000006ebc81fda61cb3a3ea4d9828.png",
+    "file_0000000049d881fda598c914618f21f5.png",
+    "file_000000002c3881fd9ce3876b672aed35.png",
+  ];
+
   return (
-    <section className="section">
-      <div className="hall-intro">
-        <div>
-          <span className="pill">THE ARCHIVE IS GROWING</span>
-          <p className="eyebrow">WHO WE ARE BUILDING WITH</p>
-          <h2>EVERY ORBIT<br /><span>LEAVES A MARK.</span></h2>
+    <div className="hall-page">
+      <section className="section hall-ledger" id="living-record">
+        <div className="hall-opening">
+          <div className="hall-opening-copy">
+            <p className="eyebrow">A LIVING LEDGER / A LASTING LEGACY</p>
+            <h2>EVERY MOMENT<br /><span>COUNTS.</span></h2>
+            <p className="lead">The Hall of Ronke preserves our journey through an evolving public ledger of achievements, awards, and rewards.</p>
+            <p>One more layer of transparency, accountability, and entertainment — with original creative resources for everyone to enjoy.</p>
+          </div>
+          <aside className="hall-ledger-seal" aria-label="Public archive, open and growing">
+            <span className="hall-ledger-seal-mark" aria-hidden="true">R</span>
+            <span className="eyebrow">THE PUBLIC RECORD</span>
+            <strong>OPEN<br />&amp; GROWING</strong>
+            <span>Updated as the story unfolds.</span>
+          </aside>
         </div>
-        <div>
-          <p className="lead">The Hall of Ronke is a living record of the community, collaborators, builders, and believers helping the RonkVerse become real.</p>
-          <p>It grows through milestones, member stories, cultural moments, and acts of imagination that deserve to be remembered.</p>
-          <Link className="text-link" href="/community">Meet the community &gt;</Link>
+        <div className="hall-archive-stats" aria-label="Archive overview">
+          <div><strong>03</strong><span>LEDGER CATEGORIES</span></div>
+          <div><strong>{memes.length.toString().padStart(2, "0")}</strong><span>MEMES IN THE DEPOT</span></div>
+          <div><strong>FREE</strong><span>PUBLIC RESOURCES</span></div>
         </div>
-      </div>
-      <div className="hall-tribute-grid">
-        <article><span>01</span><h3>THE FOUNDERS</h3><p>The vision holders turning an idea into a connected universe.</p></article>
-        <article><span>02</span><h3>THE BUILDERS</h3><p>The designers, operators, developers, and creators bringing each chapter to life.</p></article>
-        <article><span>03</span><h3>THE EXPLORERS</h3><p>The community members who show up, speak up, participate, and carry the signal forward.</p></article>
-        <article><span>04</span><h3>THE PARTNERS</h3><p>The collaborators and organizations helping open ambitious new possibilities.</p></article>
-      </div>
-      <div className="hall-coming-note">
-        <span>COMING SOON</span>
-        <p>Recognition profiles and Hall of Ronke inductions are in development.</p>
-        <Link className="button outline" href="/roadmap">VIEW THE JOURNEY &gt;</Link>
-      </div>
-    </section>
+      </section>
+
+      <section className="section hall-records" aria-labelledby="hall-records-title">
+        <div className="hall-section-heading">
+          <div>
+            <p className="eyebrow">01—03 / THE LIVING RECORD</p>
+            <h2 id="hall-records-title">THE STORY,<br /><span>ON RECORD.</span></h2>
+          </div>
+          <p>Good records earn their place. We’ll publish each entry when its details are ready to be shared and checked.</p>
+        </div>
+        <div className="hall-record-grid">
+          <article className="hall-record-card" id="achievements">
+            <span className="hall-record-number">01 / ACHIEVEMENTS</span>
+            <span className="hall-record-icon" aria-hidden="true">✳</span>
+            <h3>THE MILESTONES</h3>
+            <p>A permanent home for unlocked achievements, completed objectives, and defining moments across the RonkeVerse.</p>
+            <div className="hall-record-status"><span /> RECORDS BEING CURATED</div>
+          </article>
+          <article className="hall-record-card" id="awards">
+            <span className="hall-record-number">02 / AWARDS</span>
+            <span className="hall-record-icon" aria-hidden="true">✧</span>
+            <h3>THE HONORS</h3>
+            <p>A place to celebrate distinctions and recognition earned along the way. No award records have been published here yet.</p>
+            <div className="hall-record-status"><span /> AWAITING VERIFIED ENTRIES</div>
+          </article>
+          <article className="hall-record-card" id="rewards">
+            <span className="hall-record-number">03 / REWARDS</span>
+            <span className="hall-record-icon" aria-hidden="true">◇</span>
+            <h3>THE REWARD LEDGER</h3>
+            <p>A transparent history of distributed rewards, incentives, and community benefits. No distributions are listed yet.</p>
+            <div className="hall-record-status"><span /> AWAITING PUBLIC RECORDS</div>
+          </article>
+        </div>
+        <div className="hall-record-note">
+          <span className="eyebrow">THE RONKE RULE</span>
+          <p>No invented wins. No mystery math. Just a growing record, with the details that matter made clear.</p>
+        </div>
+      </section>
+
+      <section className="section hall-meme-depot" id="meme-depot" aria-labelledby="meme-depot-title">
+        <div className="hall-section-heading">
+          <div>
+            <p className="eyebrow">04 / FREE PUBLIC RESOURCES</p>
+            <h2 id="meme-depot-title">MEME DEPOT<br /><span>2.0</span></h2>
+          </div>
+          <p>Original RonkeMoon memes, straight from the archive. Download them, share them, make them yours — the depot is open to everyone.</p>
+        </div>
+        <div className="hall-meme-grid">
+          {memes.map((filename, index) => {
+            const src = `/memesronke/${filename}`;
+            const number = String(index + 1).padStart(2, "0");
+
+            return (
+              <a className="hall-meme-card" href={src} download={filename} key={filename} aria-label={`Download RonkeMoon meme ${number}`}>
+                <span className="hall-meme-image">
+                  <img src={src} alt={`RonkeMoon meme artwork ${number}`} loading={index < 3 ? "eager" : "lazy"} decoding="async" />
+                  <span className="hall-meme-download">DOWNLOAD <span aria-hidden="true">&darr;</span></span>
+                </span>
+                <span className="hall-meme-caption"><span>RONKE MEME / {number}</span><span>ORIGINAL ARTWORK</span></span>
+              </a>
+            );
+          })}
+        </div>
+        <p className="hall-meme-footnote">Free to download, enjoy, share, and reuse. Please keep it kind and keep the RonkeMoon spirit intact.</p>
+      </section>
+    </div>
   );
 }
 
@@ -291,13 +389,13 @@ function InvestorsContent() {
   ];
   return (
     <section className="section">
-      <p className="lead">Meaningful growth begins with shared vision.</p>
-      <p>We are interested in building relationships with strategic partners, eligible investors, and organizations that share our long-term ambitions.</p>
+      <p className="lead">Extraordinary growth begins where shared ambition meets strategic collaboration.</p>
+      <p>We actively seek strategic partnerships with eligible investors, forward-thinking organizations, and industry innovators who share our long-term ambitions. Together, we aim to combine expertise, resources, and ingenuity to create opportunities that extend beyond what any of us could achieve independently.</p>
       <div className="investor-art">
         <SiteImage src="/images/curated/investors-alignment.png" alt="RonkeMoon investor visual artwork" />
         <div>
           <span className="eyebrow">CAPITAL / CURIOSITY / CONNECTION</span>
-          <p>Ideas travel farther when the right people build the route together.</p>
+          <p>Behind every successful launch is someone who believed before liftoff.</p>
         </div>
       </div>
       <div className="investor-grid">
@@ -465,13 +563,16 @@ function CommunityContent() {
         <div className="future-block">
           <p className="eyebrow">JOIN THE COMMUNITY</p>
           <h2>YOUR NEXT <span>CHAPTER.</span></h2>
-          <p>The official Discord link will be published here when confirmed.</p>
+          <p>Join the conversation, meet fellow explorers, and follow the RonkVerse together.</p>
           <div className="social-pending">
-            <span>DISCORD <small>LINK COMING SOON</small></span>
-            <span>
-              <a href="https://x.com/ronkemoon" target="_blank" rel="noopener noreferrer">X / TWITTER</a>
+            <a href="https://discord.gg/RVy35mGncY" target="_blank" rel="noopener noreferrer">
+              DISCORD
+              <small>JOIN THE RONKEVERSE</small>
+            </a>
+            <a href="https://x.com/ronkemoon" target="_blank" rel="noopener noreferrer">
+              X / TWITTER
               <small>OFFICIAL ACCOUNT</small>
-            </span>
+            </a>
           </div>
         </div>
       </section>

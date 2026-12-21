@@ -13,7 +13,7 @@ const art = {
     ["curated/ronkverse-goddess.png", "LEGACY", "Milestones worth remembering."],
     ["curated/community-circle.png", "BELONGING", "A shared signal across the universe."],
   ],
-  ronkverse: [["exp3.png", "VISUAL LOG / 01", "A new route begins to form."], ["curated/ronkverse-city.png", "THE SPACE", "Every universe begins somewhere."], ["exp4.png", "VISUAL LOG / 03", "The universe opens further."]],
+  ronkverse: [["ronkverse-cosmic.png", "VISUAL LOG / 01", "A new route begins to form."], ["curated/ronkverse-city-life.png", "THE SPACE", "Every universe begins somewhere."], ["exp4.png", "VISUAL LOG / 03", "The universe opens further."]],
   experiences: [["New/file_00000000897881fd939812a73753fb9b.png", "PLAY / 01", "The first hand is coming."], ["exp1.png", "VISUAL LOG / 02", "The experience expands."], ["exp2.png", "VISUAL LOG / 03", "A new chapter comes into view."]],
   roadmap: [["exp3.png", "STAGE 01", "Resources enter orbit."], ["curated/ronkverse-third.png", "STAGE 02", "The world comes alive."], ["exp4.png", "STAGE 03", "Systems begin to move."]],
   investors: [["New/file_00000000ac6481fdb121cfac066a4136.png", "CAPITAL", "Resources in motion."], ["New/IMG-20261130-WA0026.jpg", "CONVICTION", "Long-term thinking."], ["New/file_00000000cec481fd9129628ca414223b.png", "ALIGNMENT", "A shared signal."]],
@@ -21,6 +21,18 @@ const art = {
   community: [["New/file_000000005e5481fd990285e701fb2f64.png", "BELONGING", "Find your people at the edge of the map."], ["New/file_000000006aac81fd958fa32adc94b578.png", "PARTICIPATION", "Bring your own signal into the room."], ["New/file_000000006d3c81fd81acf1baaa46530c.png", "TOGETHER", "A shared world, shared forward motion."]],
   notices: [["curated/art-19.png", "CLARITY", "Say what is known."], ["curated/art-20.png", "CONTEXT", "Make room for what evolves."], ["curated/art-21.png", "RESPONSIBILITY", "Build with open eyes."]],
 } as const;
+
+const roadmapMaps = [
+  ["1.jpeg", "ROADMAP 01", "LAW"],
+  ["2.jpeg", "ROADMAP 02", "PUBLIC SYSTEMS"],
+  ["3.jpeg", "ROADMAP 03", "ECOSYSTEM CURRENCY"],
+  ["4.jpeg", "ROADMAP 04", "ECOSYSTEM DEVELOPMENT"],
+  ["5.jpeg", "ROADMAP 05", "MULTICHAIN CORE"],
+  ["6.jpeg", "ROADMAP 06", "PRODUCT & INFRASTRUCTURE"],
+  ["7.jpeg", "ROADMAP 07", "COMPUTE"],
+  ["8.jpeg", "ROADMAP 08", "Ei Ei-O"],
+  ["9.jpeg", "ROADMAP 09", "E ENERGY"],
+] as const;
 
 export default function ArtTriptych({ page }: { page: keyof typeof art }) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -122,6 +134,57 @@ export default function ArtTriptych({ page }: { page: keyof typeof art }) {
     );
   }
 
+  if (page === "roadmap") {
+    return (
+      <section className="roadmap-visuals" aria-label="RonkeMoon roadmap maps">
+        <div className="roadmap-visuals-heading">
+          <div>
+            <span className="eyebrow">THE SACRED ECOSYSTEM / COMPLETE MAP</span>
+            <h2>THE ROUTE<br /><span>FORWARD.</span></h2>
+          </div>
+        </div>
+
+        <div className="roadmap-full-map" aria-label="Complete RonkeMoon roadmap">
+          <img
+            src="/roadd/roadmap full.webp"
+            alt="Complete sacred ecosystem roadmap"
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+            draggable={false}
+            onContextMenu={(event) => event.preventDefault()}
+          />
+          <span>COMPLETE ECOSYSTEM MAP</span>
+        </div>
+
+        <div className="roadmap-map-grid">
+          {roadmapMaps.map(([filename, label, caption]) => (
+            <article
+              className="roadmap-map-card"
+              key={filename}
+              aria-label={`${label}: ${caption}`}
+            >
+              <span className="roadmap-map-image">
+                <img
+                  src={`/roadd/${filename.replace(/\.jpeg$/i, ".webp")}`}
+                  alt={`${label}: ${caption}`}
+                  loading="lazy"
+                  decoding="async"
+                  draggable={false}
+                  onContextMenu={(event) => event.preventDefault()}
+                />
+              </span>
+              <span className="roadmap-map-caption">
+                <strong>{label}</strong>
+                <span>{caption}</span>
+              </span>
+            </article>
+          ))}
+        </div>
+      </section>
+    );
+  }
+
   return <section className={`art-triptych art-triptych-${page}`} aria-label={`${page} visual series`}>
     <div className="art-triptych-intro"><span className="eyebrow">RONKVERSE VISUAL LOG / {page.toUpperCase()}</span><span>03 SIGNALS / CURATED FROM THE ARCHIVE</span></div>
     <div
@@ -165,7 +228,11 @@ export default function ArtTriptych({ page }: { page: keyof typeof art }) {
           aria-roledescription="slide"
           aria-label={`${index + 1} of ${slides.length}: ${label}`}
         >
-          <SiteImage src={`/images/${src}`} alt={caption} loading="lazy" />
+          {src.endsWith(".jpeg") ? (
+            <img src={`/images/${src}`} alt={caption} loading="lazy" decoding="async" />
+          ) : (
+            <SiteImage src={`/images/${src}`} alt={caption} loading="lazy" />
+          )}
           <figcaption><span>{label}</span><strong>{caption}</strong></figcaption>
         </figure>
       ))}

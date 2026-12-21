@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DM_Sans, Oxanium, Space_Mono } from "next/font/google";
 import Header from "../components/Header";
-import SiteImage from "../components/SiteImage";
 import "./globals.css";
+
+const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
+const displayFont = Oxanium({ subsets: ["latin"], weight: "variable", variable: "--font-display" });
+const spaceMono = Space_Mono({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-space-mono" });
 
 export const metadata: Metadata = {
   title: "RonkeMoon - One Universe. Infinite Possibilities.",
@@ -15,8 +19,7 @@ function Footer() {
     <footer>
       <div className="footer-top">
         <Link className="brand" href="/">
-          <SiteImage className="brand-seal" width="34" height="34" src="/images/ronkemoon-seal.png" alt="" />
-          <span className="brand-name">RONKEMOON</span>
+          <img className="brand-logo" src="/images/new%20logg.png" alt="RonkeMoon" width="1536" height="512" />
         </Link>
         <p>One Universe.<br />Infinite Possibilities.</p>
         <div>
@@ -30,6 +33,7 @@ function Footer() {
           <Link href="/investors">Investor inquiries &gt;</Link>
           <Link href="/holdings">Team holdings &gt;</Link>
           <Link href="/notices">Legal &amp; notices &gt;</Link>
+          <a href="https://discord.gg/RVy35mGncY" target="_blank" rel="noopener noreferrer">Join our Discord &gt;</a>
           <a href="https://x.com/ronkemoon" target="_blank" rel="noopener noreferrer">Official X &gt;</a>
         </div>
       </div>
@@ -44,7 +48,7 @@ function Footer() {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${dmSans.variable} ${displayFont.variable} ${spaceMono.variable}`}>
       <body>
         <Header />
         <main>{children}</main>

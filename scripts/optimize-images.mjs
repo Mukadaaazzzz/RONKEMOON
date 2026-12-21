@@ -2,7 +2,10 @@ import { readdir, stat } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
-const imageRoot = path.resolve("public", "images");
+const imageRoots = [
+  path.resolve("public", "images"),
+  path.resolve("public", "roadd"),
+];
 const sourceExtensions = new Set([".png", ".jpg", ".jpeg"]);
 const maxDimension = 1920;
 
@@ -15,9 +18,11 @@ async function findImages(directory) {
   return files.flat();
 }
 
-const sources = (await findImages(imageRoot)).filter((filePath) =>
-  sourceExtensions.has(path.extname(filePath).toLowerCase()),
-);
+const sources = (await Promise.all(imageRoots.map((root) => findImages(root))))
+  .flat()
+  .filter((filePath) =>
+    sourceExtensions.has(path.extname(filePath).toLowerCase()),
+  );
 
 async function optimizeImage(source) {
   const destination = `${source.slice(0, -path.extname(source).length)}.webp`;
