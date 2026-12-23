@@ -19,7 +19,7 @@ function Footer() {
     <footer>
       <div className="footer-top">
         <Link className="brand" href="/">
-          <img className="brand-logo" src="/images/new%20logg.png" alt="RonkeMoon" width="1536" height="512" />
+          <img className="brand-logo" src="/images/hjklogo.png" alt="RonkeMoon" width="2172" height="724" />
         </Link>
         <p>One Universe.<br />Infinite Possibilities.</p>
         <div>

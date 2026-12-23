@@ -73,7 +73,7 @@ export default function Header() {
   return (
     <header ref={headerRef}>
       <Link className="brand" href="/" aria-label="RonkeMoon home" onClick={closeNavigation}>
-        <img className="brand-logo" src="/images/new%20logg.png" alt="RonkeMoon" width="1536" height="512" />
+        <img className="brand-logo" src="/images/hjklogo.png" alt="RonkeMoon" width="2172" height="724" />
       </Link>
       <button
         className="menu-button"
