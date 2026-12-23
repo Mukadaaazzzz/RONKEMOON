@@ -484,13 +484,6 @@ async function HoldingsContent() {
         <span className="pill">LIVE RONIN BALANCES</span>
       </div>
       <p>The dashboard reads the two designated RonkeMoon wallets directly from Ronin RPC. Balances refresh every 60 seconds; token coverage is limited to the listed contracts.</p>
-      <div className="team-art">
-        <SiteImage src="/images/curated/art-17.png" alt="RonkeMoon team visual artwork" />
-        <div>
-          <span className="eyebrow">THE RONKVERSE OPERATORS</span>
-          <p>Every role is part of the system: imagination, structure, and the courage to keep building.</p>
-        </div>
-      </div>
       <div className="balance-card"><span className="eyebrow">TOTAL TRACKED ASSETS</span><strong>{visibleAssets.length ? `${visibleAssets.length} assets` : `${totalRon.toFixed(4)} RON`}</strong><p>Assets without a confirmed market price or valued below $1 are hidden from this overview.</p></div>
       <div className="metrics wallet-streams">
         {balances.map((wallet) => <article key={wallet.address}><p className="eyebrow">{wallet.label}</p><strong>{wallet.ron.toFixed(4)} RON</strong><p>Only this wallet | live from Ronin</p></article>)}
@@ -533,15 +526,11 @@ function CommunityContent() {
   ];
   return (
     <>
-      <section className="section two-col">
+      <section className="section community-intro">
         <div>
-          <p className="eyebrow">IN RONKE WE TRUST</p>
           <h2>FIND YOUR<br /><span>PEOPLE.</span></h2>
           <p className="lead">Whether you're here to explore, play, collaborate, or follow the journey, there's a place for you.</p>
           <p>Great ideas can begin with a small team. Great communities are built by the people who believe in what comes next.</p>
-        </div>
-        <div className="community-orbit" aria-hidden="true">
-          <span>+</span><p>ONE UNIVERSE.<br />ALL OF US.</p>
         </div>
       </section>
       <section className="section">

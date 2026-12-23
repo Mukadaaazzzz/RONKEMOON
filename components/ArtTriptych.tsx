@@ -154,7 +154,11 @@ export default function ArtTriptych({ page }: { page: keyof typeof art }) {
             draggable={false}
             onContextMenu={(event) => event.preventDefault()}
           />
-          <span>COMPLETE ECOSYSTEM MAP</span>
+        </div>
+
+        <div className="roadmap-section-intro">
+          <p className="eyebrow">THE ROADMAP / FROM FOUNDATION TO EXPANSION</p>
+          <p>Every connection begins somewhere. Explore the systems, milestones, and ambitions shaping the RonkeMoon universe.</p>
         </div>
 
         <div className="roadmap-map-grid">

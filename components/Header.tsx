@@ -91,7 +91,12 @@ export default function Header() {
           const isActive = links.some(({ href }) => pathname === href);
           const isOpen = openGroup === label;
           return (
-            <div className={`nav-group${isOpen ? " is-open" : ""}`} key={label}>
+            <div
+              className={`nav-group${isOpen ? " is-open" : ""}`}
+              key={label}
+              onMouseEnter={() => setOpenGroup(label)}
+              onMouseLeave={() => setOpenGroup(null)}
+            >
               <button
                 className={`nav-group-trigger${isActive ? " active" : ""}`}
                 type="button"
@@ -99,7 +104,7 @@ export default function Header() {
                 aria-controls={`${label.toLowerCase()}-submenu`}
                 onClick={() => setOpenGroup(isOpen ? null : label)}
               >
-                {label}<span className="nav-chevron" aria-hidden="true">⌄</span>
+                {label}
               </button>
               <div className="nav-submenu" id={`${label.toLowerCase()}-submenu`}>
                 {links.map(({ href, label: linkLabel }) => (

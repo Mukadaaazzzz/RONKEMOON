@@ -1,13 +1,37 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import SiteImage from "../components/SiteImage";
 import Universe from "../components/Universe";
 
 function HolidayPopup() {
   const audioRef = useRef<HTMLAudioElement>(null);
-  const [soundOn, setSoundOn] = useState(false);
+  const [soundOn, setSoundOn] = useState(true);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    audio.volume = 0.42;
+    audio.muted = false;
+
+    const startAutoplay = () => {
+      if (audio.paused) {
+        audio.play().then(() => setSoundOn(true)).catch(() => setSoundOn(false));
+      }
+    };
+
+    startAutoplay();
+    window.addEventListener("pointerdown", startAutoplay, { once: true });
+    window.addEventListener("keydown", startAutoplay, { once: true });
+
+    return () => {
+      window.removeEventListener("pointerdown", startAutoplay);
+      window.removeEventListener("keydown", startAutoplay);
+      audio.pause();
+    };
+  }, []);
 
   function stopMusic() {
     const audio = audioRef.current;
@@ -75,7 +99,8 @@ function HolidayPopup() {
               ref={audioRef}
               src="/audio/Katy_Martin_-_Baby_It_s_Cold_Outside_(mp3.pm).mp3"
               loop
-              preload="none"
+              autoPlay
+              preload="auto"
             />
           </div>
           <label
