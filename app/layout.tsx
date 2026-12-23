@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DM_Sans, Oxanium, Space_Mono } from "next/font/google";
 import Header from "../components/Header";
+import SiteImage from "../components/SiteImage";
 import "./globals.css";
 
 const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
@@ -19,7 +20,7 @@ function Footer() {
     <footer>
       <div className="footer-top">
         <Link className="brand" href="/">
-          <img className="brand-logo" src="/images/hjklogo.png" alt="RonkeMoon" width="2172" height="724" />
+          <SiteImage className="brand-logo" src="/images/hjklogo.png" alt="RonkeMoon" width="2172" height="724" />
         </Link>
         <p>One Universe.<br />Infinite Possibilities.</p>
         <div>

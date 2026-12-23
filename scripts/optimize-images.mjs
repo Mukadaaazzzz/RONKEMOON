@@ -4,8 +4,10 @@ import sharp from "sharp";
 
 const imageRoots = [
   path.resolve("public", "images"),
+  path.resolve("public", "memesronke"),
   path.resolve("public", "roadd"),
 ];
+const standaloneImages = [path.resolve("public", "roadm2.png")];
 const sourceExtensions = new Set([".png", ".jpg", ".jpeg"]);
 const maxDimension = 1920;
 
@@ -20,6 +22,7 @@ async function findImages(directory) {
 
 const sources = (await Promise.all(imageRoots.map((root) => findImages(root))))
   .flat()
+  .concat(standaloneImages)
   .filter((filePath) =>
     sourceExtensions.has(path.extname(filePath).toLowerCase()),
   );

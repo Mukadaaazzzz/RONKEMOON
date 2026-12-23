@@ -145,8 +145,8 @@ export default function ArtTriptych({ page }: { page: keyof typeof art }) {
         </div>
 
         <div className="roadmap-full-map" aria-label="Complete RonkeMoon roadmap">
-          <img
-            src="/roadd/roadmap full.webp"
+          <SiteImage
+            src="/roadm2.png"
             alt="Complete sacred ecosystem roadmap"
             loading="eager"
             decoding="async"
@@ -228,11 +228,7 @@ export default function ArtTriptych({ page }: { page: keyof typeof art }) {
           aria-roledescription="slide"
           aria-label={`${index + 1} of ${slides.length}: ${label}`}
         >
-          {src.endsWith(".jpeg") ? (
-            <img src={`/images/${src}`} alt={caption} loading="lazy" decoding="async" />
-          ) : (
-            <SiteImage src={`/images/${src}`} alt={caption} loading="lazy" />
-          )}
+          <SiteImage src={`/images/${src}`} alt={caption} loading="lazy" />
           <figcaption><span>{label}</span><strong>{caption}</strong></figcaption>
         </figure>
       ))}

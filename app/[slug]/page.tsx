@@ -22,7 +22,7 @@ type PageSlug = (typeof pageSlugs)[number];
 
 const pageDetails: Record<
   PageSlug,
-  { eyebrow: string; title: string; titleAccent: string; titleAccentLine2?: string; description: string; image: string; useOriginalImage?: boolean }
+  { eyebrow: string; title: string; titleAccent: string; titleAccentLine2?: string; description: string; image: string }
 > = {
   community: {
     eyebrow: "THE RONKVERSE IS BETTER TOGETHER",
@@ -37,7 +37,6 @@ const pageDetails: Record<
     titleAccent: "IS EXPANDING.",
     description: "One vision. Many possibilities. An evolving universe.",
     image: "/images/playpic.jpeg",
-    useOriginalImage: true,
   },
   "hall-of-ronke": {
     eyebrow: "THE OFFICIAL LIVING ARCHIVE OF THE RONKEVERSE",
@@ -82,7 +81,6 @@ const pageDetails: Record<
     titleAccentLine2: "BEGINS.",
     description: "One vision. Many possibilities. An evolving universe.",
     image: "/images/xplore.jpeg",
-    useOriginalImage: true,
   },
 };
 
@@ -117,11 +115,7 @@ function PageHero({ slug }: { slug: PageSlug }) {
         </div>
       ) : null}
       <div className="page-hero-art">
-        {page.useOriginalImage ? (
-          <img src={page.image} alt={`${page.eyebrow} visual artwork`} loading="eager" decoding="async" />
-        ) : (
-          <SiteImage src={page.image} alt={`${page.eyebrow} visual artwork`} loading="eager" />
-        )}
+        <SiteImage src={page.image} alt={`${page.eyebrow} visual artwork`} loading="eager" />
         <span>RONKVERSE / {slug.toUpperCase()}</span>
       </div>
     </section>
@@ -302,7 +296,7 @@ function HallOfRonkeContent() {
             return (
               <a className="hall-meme-card" href={src} download={filename} key={filename} aria-label={`Download RonkeMoon meme ${number}`}>
                 <span className="hall-meme-image">
-                  <img src={src} alt={`RonkeMoon meme artwork ${number}`} loading={index < 3 ? "eager" : "lazy"} decoding="async" />
+                  <SiteImage src={src} alt={`RonkeMoon meme artwork ${number}`} />
                   <span className="hall-meme-download">DOWNLOAD <span aria-hidden="true">&darr;</span></span>
                 </span>
                 <span className="hall-meme-caption"><span>RONKE MEME / {number}</span><span>ORIGINAL ARTWORK</span></span>
