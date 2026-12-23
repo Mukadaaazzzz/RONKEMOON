@@ -151,13 +151,27 @@ header a:focus-visible,header button:focus-visible{outline:2px solid var(--accen
     flex-direction:column;
     gap:0;
   }
+  .nav-group:focus-within .nav-submenu{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+  }
   .nav-submenu{
     opacity:0;
     transform:translateY(6px);
     visibility:hidden;
     transition:opacity .18s ease,transform .18s ease,visibility .18s;
   }
+  .nav-submenu::before{
+    position:absolute;
+    right:0;
+    bottom:100%;
+    left:0;
+    height:14px;
+    content:"";
+  }
   .nav-group:hover .nav-submenu,
+  .nav-group:focus-within .nav-submenu,
   .nav-group.is-open .nav-submenu{
     opacity:1;
     transform:translateY(0);

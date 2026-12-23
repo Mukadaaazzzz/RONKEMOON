@@ -94,8 +94,6 @@ export default function Header() {
             <div
               className={`nav-group${isOpen ? " is-open" : ""}`}
               key={label}
-              onMouseEnter={() => setOpenGroup(label)}
-              onMouseLeave={() => setOpenGroup(null)}
             >
               <button
                 className={`nav-group-trigger${isActive ? " active" : ""}`}
