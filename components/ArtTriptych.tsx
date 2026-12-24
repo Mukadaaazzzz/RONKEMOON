@@ -31,7 +31,7 @@ const roadmapMaps = [
   ["6.jpeg", "ROADMAP 06", "PRODUCT & INFRASTRUCTURE"],
   ["7.jpeg", "ROADMAP 07", "COMPUTE"],
   ["8.jpeg", "ROADMAP 08", "Ei Ei-O"],
-  ["9.jpeg", "ROADMAP 09", "E ENERGY"],
+  ["09.jpeg", "ROADMAP 09", "E ENERGY"],
 ] as const;
 
 export default function ArtTriptych({ page }: { page: keyof typeof art }) {

@@ -279,9 +279,9 @@ export default function Home() {
       </section>
 
       <section className="join-banner">
-        <p className="eyebrow">THE RONKVERSE IS BETTER TOGETHER</p>
-        <h2>THE RONKEVERSE NEEDS ITS<br /><span>RONKIANS &amp; RONKTARDS.</span></h2>
-        <p>The first chapter is only the beginning.<br />Be part of what comes next.</p>
+        <p className="eyebrow">OF ALL THE MOONS IN ALL THE UNIVERSE</p>
+        <h2>THE RONKEVERSE<br />WOULDN'T BE HOME<br />WITHOUT ITS<br /><span>RONKES.</span></h2>
+        <p>Come for the bananas. Stay for the family.<br />There's always room for one more Ronke.</p>
         <Link href="/community" className="button primary">ENTER RONKEMOON &gt;</Link>
         <span className="banner-watermark">RONKVERSE FOR LIFE</span>
       </section>
