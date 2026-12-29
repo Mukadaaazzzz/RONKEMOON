@@ -105,7 +105,9 @@ export default function LiveHoldingsAssets({ assets, wallets }: Props) {
       const price = asset.address ? prices[asset.address.toLowerCase()] : undefined;
       return { ...asset, usd: price === undefined ? null : asset.quantity * price };
     })
-    .filter((asset) => asset.quantity > 0 && asset.usd !== null && asset.usd >= 1)
+    .filter((asset) => asset.quantity > 0 && (
+      asset.symbol === "RONKEMOON" || (asset.usd !== null && asset.usd >= 1)
+    ))
     .sort((a, b) => a.symbol === "RONKEMOON" ? -1 : b.symbol === "RONKEMOON" ? 1 : a.symbol.localeCompare(b.symbol));
 
   const statusMessage = priceStatus === "local"
@@ -129,7 +131,7 @@ export default function LiveHoldingsAssets({ assets, wallets }: Props) {
       <div className="balance-card">
         <span className="eyebrow">TOTAL TRACKED ASSETS</span>
         <strong>{currentAssets.length} assets</strong>
-        <p>Assets without a confirmed market price or valued below $1 are hidden from this overview.</p>
+        <p>Other assets without a confirmed market price or valued below $1 are hidden. $RONKEMOON is shown whenever held.</p>
       </div>
       <p className={`holdings-price-status holdings-price-${priceStatus}`} role="status" aria-live="polite">
         <i className="status-dot" aria-hidden="true" />
@@ -165,7 +167,7 @@ export default function LiveHoldingsAssets({ assets, wallets }: Props) {
               <div className="wallet-assets">
                 {walletAssets.length ? walletAssets.map((asset) => (
                   <div className="wallet-asset" key={`${asset.address}-${asset.symbol}`}>
-                    <div><strong>{asset.symbol}</strong><span>{asset.network}</span></div>
+                    <div><strong>{asset.symbol === "RONKEMOON" ? "$RONKEMOON" : asset.symbol}</strong><span>{asset.network}</span></div>
                     <div className="wallet-asset-value">
                       <strong>{formatQuantity(asset.quantity)}</strong>
                       <span>{asset.usd === null ? "No market price" : `$${asset.usd.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}</span>

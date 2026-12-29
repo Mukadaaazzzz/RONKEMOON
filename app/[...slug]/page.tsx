@@ -512,7 +512,24 @@ type NftWalletCollection = {
   walletLabel: string;
   walletAddress: string;
   totalCount: number | null;
+  ronkeverseCount: number | null;
   nfts: NftAsset[];
+};
+
+type AlchemyNft = {
+  contract?: { address?: string; name?: string; tokenType?: string };
+  tokenId?: string;
+  id?: { tokenId?: string };
+  name?: string;
+  image?: { cachedUrl?: string | null; pngUrl?: string | null; thumbnailUrl?: string | null; originalUrl?: string | null };
+  tokenUri?: string | null;
+  raw?: { tokenUri?: string | null };
+  balance?: string | number;
+};
+
+type AlchemyNftsResponse = {
+  totalCount?: number;
+  ownedNfts?: AlchemyNft[];
 };
 
 function resolveMetadataUrl(uri: string) {
@@ -522,10 +539,12 @@ function resolveMetadataUrl(uri: string) {
 
 async function getRoninNfts(): Promise<NftWalletCollection[]> {
   const alchemyKey = process.env.ALCHEMY_API_KEY;
+  const ronkeverseContract = "0x810b6d1374ac7ba0e83612e7d49f49a13f1de019";
   const emptyCollections = roninWallets.map((wallet) => ({
     walletLabel: wallet.label,
     walletAddress: wallet.address,
     totalCount: null,
+    ronkeverseCount: null,
     nfts: [],
   }));
   if (!alchemyKey) {
@@ -533,73 +552,115 @@ async function getRoninNfts(): Promise<NftWalletCollection[]> {
     return emptyCollections;
   }
 
-  return Promise.all(roninWallets.map(async (wallet) => {
+  const walletResults = await Promise.all(roninWallets.map(async (wallet) => {
     const collection: NftWalletCollection = {
       walletLabel: wallet.label,
       walletAddress: wallet.address,
       totalCount: null,
+      ronkeverseCount: null,
       nfts: [],
     };
-    try {
+    const fetchOwnedNfts = async (ronkeverseOnly: boolean): Promise<AlchemyNftsResponse | null> => {
       const url = new URL(`https://ronin-mainnet.g.alchemy.com/nft/v3/${alchemyKey}/getNFTsForOwner`);
       url.searchParams.set("owner", wallet.address);
       url.searchParams.set("withMetadata", "true");
-      url.searchParams.set("pageSize", "12");
+      url.searchParams.set("pageSize", ronkeverseOnly ? "11" : "12");
       url.searchParams.set("excludeFilters", "SPAM");
       url.searchParams.set("orderBy", "transferTime");
+      if (ronkeverseOnly) url.searchParams.set("contractAddresses[]", ronkeverseContract);
 
-      const response = await fetch(url.toString(), { headers: { accept: "application/json" }, next: { revalidate: 300 } });
-      if (!response.ok) {
-        console.error(`NFT lookup failed for ${wallet.label} with status ${response.status}`);
-        return collection;
-      }
-      const data: any = await response.json();
-      collection.totalCount = typeof data.totalCount === "number" && Number.isFinite(data.totalCount)
-        ? data.totalCount
-        : null;
-      for (const nft of (data.ownedNfts ?? []).slice(0, 12)) {
-        const contract = String(nft.contract?.address ?? "");
-        const tokenId = String(nft.tokenId ?? nft.id?.tokenId ?? "").replace(/^0x/, "");
-        if (!contract || !tokenId) continue;
-
-        let name = String(nft.name ?? nft.contract?.name ?? `NFT #${tokenId}`);
-        let rawImage = nft.image?.cachedUrl ?? nft.image?.pngUrl ?? nft.image?.thumbnailUrl ?? nft.image?.originalUrl ?? null;
-        const standard = nft.contract?.tokenType === "ERC1155" ? "ERC-1155" : "ERC-721";
-
-        if (!name || name === nft.contract?.name || (!rawImage && nft.tokenUri)) {
-          try {
-            const metadataUrl = resolveMetadataUrl(String(nft.tokenUri ?? nft.raw?.tokenUri ?? ""));
-            if (metadataUrl) {
-              const metadataResponse = await fetch(metadataUrl, { next: { revalidate: 3600 } });
-              if (metadataResponse.ok) {
-                const metadata: any = await metadataResponse.json();
-                name = String(metadata.name ?? name);
-                rawImage = metadata.image ? String(metadata.image) : rawImage;
-              }
-            }
-          } catch {}
+      try {
+        const response = await fetch(url.toString(), { headers: { accept: "application/json" }, next: { revalidate: 300 } });
+        if (!response.ok) {
+          console.error(`NFT ${ronkeverseOnly ? "Ronkeverse collection" : "wallet inventory"} lookup failed for ${wallet.label} with status ${response.status}`);
+          return null;
         }
-
-        const balance = Number.parseInt(String(nft.balance ?? "1"), 10) || 1;
-        if (standard === "ERC-1155" && !rawImage) {
-          rawImage = `https://cdn.axieinfinity.com/marketplace-website/materials/${tokenId}.png`;
-        }
-        collection.nfts.push({
-          contract,
-          tokenId,
-          name,
-          image: rawImage ? resolveMetadataUrl(rawImage) : null,
-          walletLabel: wallet.label,
-          standard,
-          balance,
-        });
+        return await response.json() as AlchemyNftsResponse;
+      } catch (error) {
+        console.error(`Failed to retrieve ${ronkeverseOnly ? "Ronkeverse collection" : "wallet inventory"} for ${wallet.label}:`, error);
+        return null;
       }
-      return collection;
-    } catch (error) {
-      console.error(`Failed to retrieve NFTs for ${wallet.label}:`, error);
-      return collection;
-    }
+    };
+
+    const [inventoryData, ronkeverseData] = await Promise.all([
+      fetchOwnedNfts(false),
+      fetchOwnedNfts(true),
+    ]);
+    collection.totalCount = typeof inventoryData?.totalCount === "number" && Number.isFinite(inventoryData.totalCount)
+      ? inventoryData.totalCount
+      : null;
+    collection.ronkeverseCount = typeof ronkeverseData?.totalCount === "number" && Number.isFinite(ronkeverseData.totalCount)
+      ? ronkeverseData.totalCount
+      : null;
+    return {
+      collection,
+      inventoryNfts: inventoryData?.ownedNfts ?? [],
+      ronkeverseNfts: ronkeverseData?.ownedNfts ?? [],
+    };
   }));
+
+  const legacySamples: Array<{ walletAddress: string; nft: AlchemyNft }> = [];
+  const sampledCollections = new Set<string>();
+  for (const result of walletResults) {
+    for (const nft of result.inventoryNfts) {
+      const contract = String(nft.contract?.address ?? "").toLowerCase();
+      const image = nft.image?.cachedUrl ?? nft.image?.pngUrl ?? nft.image?.thumbnailUrl ?? nft.image?.originalUrl;
+      if (!contract || contract === ronkeverseContract || !image || sampledCollections.has(contract)) continue;
+      sampledCollections.add(contract);
+      legacySamples.push({ walletAddress: result.collection.walletAddress, nft });
+      if (legacySamples.length === 2) break;
+    }
+    if (legacySamples.length === 2) break;
+  }
+
+  for (const result of walletResults) {
+    const selectedNfts = [
+      ...result.ronkeverseNfts
+        .filter((nft) => String(nft.contract?.address ?? "").toLowerCase() === ronkeverseContract)
+        .slice(0, 11),
+      ...legacySamples
+        .filter((sample) => sample.walletAddress === result.collection.walletAddress)
+        .map((sample) => sample.nft),
+    ];
+    for (const nft of selectedNfts) {
+      const contract = String(nft.contract?.address ?? "");
+      const tokenId = String(nft.tokenId ?? nft.id?.tokenId ?? "").replace(/^0x/, "");
+      if (!contract || !tokenId) continue;
+
+      let name = String(nft.name ?? nft.contract?.name ?? `NFT #${tokenId}`);
+      let rawImage = nft.image?.cachedUrl ?? nft.image?.pngUrl ?? nft.image?.thumbnailUrl ?? nft.image?.originalUrl ?? null;
+      const standard = nft.contract?.tokenType === "ERC1155" ? "ERC-1155" : "ERC-721";
+
+      if (!name || name === nft.contract?.name || (!rawImage && nft.tokenUri)) {
+        try {
+          const metadataUrl = resolveMetadataUrl(String(nft.tokenUri ?? nft.raw?.tokenUri ?? ""));
+          if (metadataUrl) {
+            const metadataResponse = await fetch(metadataUrl, { next: { revalidate: 3600 } });
+            if (metadataResponse.ok) {
+              const metadata: any = await metadataResponse.json();
+              name = String(metadata.name ?? name);
+              rawImage = metadata.image ? String(metadata.image) : rawImage;
+            }
+          }
+        } catch {}
+      }
+
+      const balance = Number.parseInt(String(nft.balance ?? "1"), 10) || 1;
+      if (standard === "ERC-1155" && !rawImage) {
+        rawImage = `https://cdn.axieinfinity.com/marketplace-website/materials/${tokenId}.png`;
+      }
+      result.collection.nfts.push({
+        contract,
+        tokenId,
+        name,
+        image: rawImage ? resolveMetadataUrl(rawImage) : null,
+        walletLabel: result.collection.walletLabel,
+        standard,
+        balance,
+      });
+    }
+  }
+  return walletResults.map((result) => result.collection);
 }
 
 async function HoldingsContent() {
@@ -626,7 +687,7 @@ async function HoldingsContent() {
       <div className="nft-holdings" id="nft-holdings">
         <div className="nft-holdings-heading">
           <div>
-            <p className="eyebrow">ON-CHAIN COLLECTION</p>
+            <p className="eyebrow">RONKEVERSE COLLECTION FIRST</p>
             <h3>VERIFIED NFT HOLDINGS</h3>
           </div>
           <span>{totalNftCount !== null ? `${totalNftCount.toLocaleString("en-US")} NFTS ACROSS BOTH WALLETS` : "PER-WALLET COUNTS"}</span>
@@ -638,6 +699,7 @@ async function HoldingsContent() {
                 <p className="eyebrow">{collection.walletLabel}</p>
                 <strong>{collection.totalCount === null ? "NFT total unavailable" : `${collection.totalCount.toLocaleString("en-US")} NFTs`}</strong>
                 <p className="nft-preview-count">
+                  {collection.ronkeverseCount !== null && `${collection.ronkeverseCount.toLocaleString("en-US")} Ronkeverse NFTs held. `}
                   Showing {collection.nfts.length} sample {collection.nfts.length === 1 ? "NFT" : "NFTs"} from this wallet.
                 </p>
               </div>
