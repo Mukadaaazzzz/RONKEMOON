@@ -25,15 +25,15 @@ function Footer() {
         <p>One Universe.<br />Infinite Possibilities.</p>
         <div>
           <span className="eyebrow">EXPLORE THE UNKNOWN</span>
-          <Link href="/ronkverse">The RonkVerse &gt;</Link>
-          <Link href="/roadmap">Our roadmap &gt;</Link>
+          <Link href="/explore/ronkverse">The RonkVerse &gt;</Link>
+          <Link href="/explore/roadmap">Our roadmap &gt;</Link>
           <Link href="/community">Community &gt;</Link>
         </div>
         <div>
           <span className="eyebrow">BUILD WITH US</span>
-          <Link href="/investors">Investor inquiries &gt;</Link>
-          <Link href="/holdings">Team holdings &gt;</Link>
-          <Link href="/notices">Legal &amp; notices &gt;</Link>
+          <Link href="/transparency/investors">Investor inquiries &gt;</Link>
+          <Link href="/transparency/holdings">Team holdings &gt;</Link>
+          <Link href="/transparency/notices">Legal &amp; notices &gt;</Link>
           <a href="https://discord.gg/RVy35mGncY" target="_blank" rel="noopener noreferrer">Join our Discord &gt;</a>
           <a href="https://x.com/ronkemoon" target="_blank" rel="noopener noreferrer">Official X &gt;</a>
         </div>

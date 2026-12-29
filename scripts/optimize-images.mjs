@@ -7,7 +7,12 @@ const imageRoots = [
   path.resolve("public", "memesronke"),
   path.resolve("public", "roadd"),
 ];
-const standaloneImages = [path.resolve("public", "roadm2.png")];
+const standaloneImages = [
+  path.resolve("public", "roadm2.png"),
+  path.resolve("public", "newpopup.jpeg"),
+  path.resolve("public", "notices.jpeg"),
+  path.resolve("public", "ret.jpeg"),
+];
 const sourceExtensions = new Set([".png", ".jpg", ".jpeg"]);
 const maxDimension = 1920;
 

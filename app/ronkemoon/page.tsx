@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SiteImage from "../../components/SiteImage";
+import CopyableAddress from "../../components/CopyableAddress";
 
 export const metadata: Metadata = {
-  title: "$RONKEMOON — Coming Soon | RonkeMoon",
+  title: "$RONKEMOON | RonkeMoon",
   description:
-    "The next RonkeMoon chapter is taking shape. Follow official RonkeMoon channels for verified $RONKEMOON announcements.",
+    "Discover $RONKEMOON, the token connecting gaming, digital assets, economics, and the Ronkeverse.",
 };
+
+const donationAddress = "0xecb02b1f3befa81888630c8a59f81f9378bfc9ec";
+const purchaseUrl = "https://ronkeverse.fun/?stack=v41&coin=0x837536a8ddb719b2b753bc773a1c367b3594b12c&g=1&s=xbr7d";
+const chartUrl = "https://www.geckoterminal.com/ronin/pools/0x39d797e97f92da7fdd09df0960533460aa3bf186";
 
 export default function RonkeMoonTokenPage() {
   return (
@@ -16,35 +21,49 @@ export default function RonkeMoonTokenPage() {
           <SiteImage className="token-feature-art" src="/images/New/file_000000008d1481fd8c61824dcf421a3a.png" alt="" />
         </div>
         <div className="token-hero-copy">
-          <p className="eyebrow"><i className="status-dot" /> A NEW SIGNAL IN THE RONKVERSE</p>
+          <p className="eyebrow"><i className="status-dot" /> ONE SMALL STEP FOR RONKE. ONE GIANT LEAP FOR RONKE KIND.</p>
           <h1><span className="token-symbol">$</span>RONKEMOON</h1>
-          <p className="token-lead">A new chapter is taking shape.</p>
+          <p className="token-lead">Everybody’s chasing the next big thing. We’re connecting a few of them.</p>
           <p className="token-description">
-            The RonkeMoon universe keeps expanding. Something new is on the horizon—
-            we’ll share the details when the time is right.
+            An evolving ecosystem where gaming, digital assets, economics &amp; tokenomics collide.
           </p>
-          <div className="token-status"><span className="token-status-dot" /> COMING SOON</div>
+          <div className="token-actions">
+            <a className="button primary" href={purchaseUrl} target="_blank" rel="noopener noreferrer">
+              GET $RONKEMOON <span aria-hidden="true">↗</span>
+            </a>
+            <a className="button" href={chartUrl} target="_blank" rel="noopener noreferrer">
+              VIEW LIVE CHART <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
-        <div className="token-hero-footer"><span>RONKEMOON / TOKEN SIGNAL</span><span>THE NEXT CHAPTER IS FORMING</span></div>
+        <div className="token-hero-footer"><span>$RONKEMOON / RONIN</span><span>RONKE SEE. RONKE BUILD. RONKE HODL.</span></div>
       </section>
 
       <section className="token-next section">
         <div>
-          <p className="eyebrow">THE SIGNAL WILL BE CLEAR</p>
-          <h2>WHEN IT’S READY,<br /><span>YOU’LL HEAR IT HERE.</span></h2>
+          <p className="eyebrow">THE RONKEVERSE, CONNECTED</p>
+          <h2>MORE THAN A MEME.<br /><span>A UNIVERSE IN MOTION.</span></h2>
         </div>
         <div className="token-next-copy">
-          <p>We’re preparing the next part of the RonkeMoon story with care. For now, stay close to the universe and follow our official channels for verified news.</p>
+          <p>Gaming, NFT tokenomics, sustainable liquidity injections and interconnected projects, all being engineered to support one another across the Ronkeverse.</p>
+          <p>Come for the meme. Stay for the ecosystem. HODL for what comes next.</p>
           <Link className="button primary" href="/community">VISIT THE COMMUNITY <span aria-hidden="true">&gt;</span></Link>
-          <p className="token-note">No launch date or contract address has been announced. Check official RonkeMoon channels for updates.</p>
+          <div className="token-donation">
+            <div>
+              <p className="eyebrow">DONATIONS</p>
+              <span className="token-donation-network">WALLET NETWORK: RONIN</span>
+              <p>Support the RonkeMoon journey directly.</p>
+            </div>
+            <CopyableAddress className="token-address-copy token-donation-address" address={donationAddress} label="RonkeMoon donation address" />
+          </div>
         </div>
       </section>
 
       <section className="token-signoff">
         <span className="token-signoff-mark" aria-hidden="true">$</span>
         <p className="eyebrow">IN RONKE WE TRUST</p>
-        <h2>THE UNIVERSE<br /><span>IS STILL EXPANDING.</span></h2>
-        <Link className="text-link" href="/ronkverse">Explore the RonkVerse <span aria-hidden="true">&gt;</span></Link>
+        <h2>RONKE SEE.<br /><span>RONKE BUILD. RONKE HODL. 🍌</span></h2>
+        <Link className="text-link" href="/explore/ronkverse">Explore the RonkVerse <span aria-hidden="true">&gt;</span></Link>
       </section>
     </div>
   );

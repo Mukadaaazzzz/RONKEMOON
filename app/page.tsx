@@ -1,67 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import SiteImage from "../components/SiteImage";
 import Universe from "../components/Universe";
 
 function HolidayPopup() {
-  const audioRef = useRef<HTMLAudioElement>(null);
-  const [soundOn, setSoundOn] = useState(true);
-
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-
-    audio.volume = 0.42;
-    audio.muted = false;
-
-    const startAutoplay = () => {
-      if (audio.paused) {
-        audio.play().then(() => setSoundOn(true)).catch(() => setSoundOn(false));
-      }
-    };
-
-    startAutoplay();
-    window.addEventListener("pointerdown", startAutoplay, { once: true });
-    window.addEventListener("keydown", startAutoplay, { once: true });
-
-    return () => {
-      window.removeEventListener("pointerdown", startAutoplay);
-      window.removeEventListener("keydown", startAutoplay);
-      audio.pause();
-    };
-  }, []);
-
-  function stopMusic() {
-    const audio = audioRef.current;
-    if (audio) {
-      audio.pause();
-      audio.currentTime = 0;
-      audio.muted = true;
-    }
-    setSoundOn(false);
-  }
-
-  function toggleSound() {
-    const audio = audioRef.current;
-    if (!audio) return;
-
-    const enable = !soundOn;
-    audio.volume = 0.42;
-    audio.muted = !enable;
-    setSoundOn(enable);
-
-    if (enable && audio.paused) {
-      audio.play().catch(() => {
-        audio.muted = true;
-        setSoundOn(false);
-      });
-    } else if (!enable) {
-      audio.pause();
-    }
-  }
-
   return (
     <>
       <input
@@ -81,49 +24,29 @@ function HolidayPopup() {
           className="holiday-backdrop"
           htmlFor="holiday-popup-toggle"
           aria-label="Close holiday message"
-          onClick={stopMusic}
         />
-        <div className="holiday-card">
-          <div className="holiday-music-box">
-            <span>MUSIC</span>
-            <button
-              type="button"
-              className={soundOn ? "holiday-switch is-on" : "holiday-switch"}
-              onClick={toggleSound}
-              aria-label={soundOn ? "Turn music off" : "Turn music on"}
-              aria-pressed={soundOn}
-            >
-              <i />
-            </button>
-            <audio
-              ref={audioRef}
-              src="/audio/Katy_Martin_-_Baby_It_s_Cold_Outside_(mp3.pm).mp3"
-              loop
-              autoPlay
-              preload="auto"
-            />
-          </div>
+        <div className="holiday-card statement-card">
           <label
             className="holiday-close"
             htmlFor="holiday-popup-toggle"
             aria-label="Close holiday message"
-            onClick={stopMusic}
           >
             &times;
           </label>
-          <SiteImage
-            src="/images/new%20banner%20popup.png"
-            alt="Happy Holidays from RonkeMoon"
-            loading="eager"
-          />
-          <div className="holiday-copy">
-            <span className="eyebrow">A MESSAGE FROM THE RONKVERSE</span>
-            <h2>Happy holidays, <span>explorers.</span></h2>
-            <p>Warm wishes from everyone at RonkeMoon. The next chapter is already in orbit.</p>
-            <div className="holiday-actions">
-              <a className="button primary" href="/ronkverse">
-                ENTER THE RONKVERSE <span>&gt;</span>
-              </a>
+          <div className="statement-layout">
+            <div className="statement-art">
+              <SiteImage
+                src="/newpopup.jpeg"
+                alt="RonkeMoon official statement: Continued in Transparency"
+                loading="eager"
+              />
+              <Link
+                className="statement-notice-hitarea"
+                href="/transparency/notices"
+                aria-label="Open RonkeMoon transparency notices"
+              >
+                ronkemoon.com/transparency/notices
+              </Link>
             </div>
           </div>
         </div>
@@ -134,10 +57,10 @@ function HolidayPopup() {
 
 export default function Home() {
   const experiences = [
-    ["01", "/images/exp1.png", "PLAY", "Entertainment without boundaries.", "Gaming, interactive challenges, and experiences designed to bring people together.", "/experiences"],
-    ["02", "/images/exp3.png", "BUILD", "Where ideas become reality.", "Creativity, technology, and ambitious ideas. Each product is another step forward.", "/roadmap"],
+    ["01", "/images/exp1.png", "PLAY", "Entertainment without boundaries.", "Gaming, interactive challenges, and experiences designed to bring people together.", "/explore/experiences"],
+    ["02", "/images/exp3.png", "BUILD", "Where ideas become reality.", "Creativity, technology, and ambitious ideas. Each product is another step forward.", "/explore/roadmap"],
     ["03", "/images/grow.png", "GROW", "Powered by our community.", "A universe shaped through participation, shared experiences, and collaboration.", "/community"],
-    ["04", "/images/curated/art-09.png", "EXPLORE", "Beyond the familiar.", "New applications, partnerships, and discoveries. There’s always another horizon.", "/ronkverse"],
+    ["04", "/images/curated/art-09.png", "EXPLORE", "Beyond the familiar.", "New applications, partnerships, and discoveries. There’s always another horizon.", "/explore/ronkverse"],
   ];
   const stages = ["Discover", "Create", "Connect", "Expand"];
   const tickerPhrases = ["PLAY", "BUILD", "EXPLORE", "GROW", "IN RONKE WE TRUST"];
@@ -162,10 +85,10 @@ export default function Home() {
           </h1>
           <p>Some projects promise the moon. We got distracted building a universe.</p>
           <div className="actions">
-            <Link className="button primary" href="/ronkverse">
+            <Link className="button primary" href="/explore/ronkverse">
               EXPLORE THE UNIVERSE <span>&gt;</span>
             </Link>
-            <Link className="text-link" href="/roadmap">
+            <Link className="text-link" href="/explore/roadmap">
               Discover what&apos;s next <span>&gt;</span>
             </Link>
           </div>
@@ -232,7 +155,7 @@ export default function Home() {
             galaxies, we&apos;re building a playground for the wildly curious, and you&apos;ve got a
             front-row seat.
           </p>
-          <Link href="/ronkverse" className="text-link">Enter the RonkVerse &gt;</Link>
+          <Link href="/explore/ronkverse" className="text-link">Enter the RonkVerse &gt;</Link>
         </div>
       </section>
 
@@ -264,13 +187,13 @@ export default function Home() {
             Beyond this point lie undiscovered worlds, untold stories, and a few things the Ronkes
             haven&apos;t quite figured out yet.
           </p>
-          <Link href="/ronkverse" className="button outline">ENTER THE RONKVERSE &gt;</Link>
+          <Link href="/explore/ronkverse" className="button outline">ENTER THE RONKVERSE &gt;</Link>
         </div>
         <div className="stage-stack">
           {stages.map((stage, index) => (
             <Link
               key={stage}
-              href={index === 1 ? "/roadmap" : index === 2 ? "/community" : index === 3 ? "/ronkverse" : "/experiences"}
+              href={index === 1 ? "/explore/roadmap" : index === 2 ? "/community" : index === 3 ? "/explore/ronkverse" : "/explore/experiences"}
             >
               <span>0{index + 1}</span><h3>{stage}</h3><span>&gt;</span>
             </Link>

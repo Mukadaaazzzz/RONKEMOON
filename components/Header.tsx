@@ -9,18 +9,18 @@ const navigationGroups = [
   {
     label: "Explore",
     links: [
-      { href: "/ronkverse", label: "The RonkVerse" },
-      { href: "/experiences", label: "Experiences" },
-      { href: "/hall-of-ronke", label: "Hall of Ronke" },
-      { href: "/roadmap", label: "Roadmap" },
+      { href: "/explore/ronkverse", label: "The RonkVerse" },
+      { href: "/explore/experiences", label: "Experiences" },
+      { href: "/explore/hall-of-ronke", label: "Hall of Ronke" },
+      { href: "/explore/roadmap", label: "Roadmap" },
     ],
   },
   {
     label: "Transparency",
     links: [
-      { href: "/investors", label: "Investors" },
-      { href: "/holdings", label: "Team Holdings" },
-      { href: "/notices", label: "Notices & Disclosures" },
+      { href: "/transparency/investors", label: "Investors" },
+      { href: "/transparency/holdings", label: "Team Holdings" },
+      { href: "/transparency/notices", label: "Notices & Disclosures" },
     ],
   },
 ];
@@ -126,11 +126,11 @@ export default function Header() {
         <Link className={pathname === "/ronkemoon" ? "active" : ""} href="/ronkemoon" aria-current={pathname === "/ronkemoon" ? "page" : undefined} onClick={closeNavigation}>
           $RONKEMOON
         </Link>
-        <Link className="nav-cta nav-mobile-cta" href="/investors#inquiry" onClick={closeNavigation}>
+        <Link className="nav-cta nav-mobile-cta" href="/transparency/investors#inquiry" onClick={closeNavigation}>
           GET IN TOUCH <span aria-hidden="true">&gt;</span>
         </Link>
       </nav>
-      <Link className="nav-cta" href="/investors#inquiry" onClick={closeNavigation}>
+      <Link className="nav-cta" href="/transparency/investors#inquiry" onClick={closeNavigation}>
         GET IN TOUCH <span aria-hidden="true">&gt;</span>
       </Link>
     </header>

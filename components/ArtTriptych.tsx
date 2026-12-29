@@ -37,7 +37,9 @@ const roadmapMaps = [
 export default function ArtTriptych({ page }: { page: keyof typeof art }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [mobileActiveIndex, setMobileActiveIndex] = useState(0);
+  const [activeRoadmapMapIndex, setActiveRoadmapMapIndex] = useState<number | null>(null);
   const triptychRef = useRef<HTMLDivElement>(null);
+  const roadmapDialogRef = useRef<HTMLDialogElement>(null);
   const isHall = page === "hall-of-ronke";
   const slides = art[page];
 
@@ -82,6 +84,14 @@ export default function ArtTriptych({ page }: { page: keyof typeof art }) {
 
     return () => window.clearInterval(interval);
   }, [isHall, slides.length]);
+
+  useEffect(() => {
+    if (page !== "roadmap" || activeRoadmapMapIndex === null) return;
+    const dialog = roadmapDialogRef.current;
+    if (dialog && !dialog.open) dialog.showModal();
+  }, [activeRoadmapMapIndex, page]);
+
+  if (page === "notices" || page === "holdings" || page === "investors" || page === "community") return null;
 
   if (isHall) {
     const activeSlide = slides[activeIndex];
@@ -135,6 +145,9 @@ export default function ArtTriptych({ page }: { page: keyof typeof art }) {
   }
 
   if (page === "roadmap") {
+    const activeMap = activeRoadmapMapIndex === null ? null : roadmapMaps[activeRoadmapMapIndex];
+    const activeMapIndex = activeRoadmapMapIndex ?? 0;
+
     return (
       <section className="roadmap-visuals" aria-label="RonkeMoon roadmap maps">
         <div className="roadmap-visuals-heading">
@@ -162,29 +175,90 @@ export default function ArtTriptych({ page }: { page: keyof typeof art }) {
         </div>
 
         <div className="roadmap-map-grid">
-          {roadmapMaps.map(([filename, label, caption]) => (
+          {roadmapMaps.map(([filename, label, caption], index) => (
             <article
               className="roadmap-map-card"
               key={filename}
               aria-label={`${label}: ${caption}`}
             >
-              <span className="roadmap-map-image">
-                <img
-                  src={`/roadd/${filename.replace(/\.jpeg$/i, ".webp")}`}
-                  alt={`${label}: ${caption}`}
-                  loading="lazy"
-                  decoding="async"
-                  draggable={false}
-                  onContextMenu={(event) => event.preventDefault()}
-                />
-              </span>
-              <span className="roadmap-map-caption">
-                <strong>{label}</strong>
-                <span>{caption}</span>
-              </span>
+              <button
+                type="button"
+                className="roadmap-map-open"
+                onClick={() => setActiveRoadmapMapIndex(index)}
+                aria-label={`Open full-size image: ${label}, ${caption}`}
+              >
+                <span className="roadmap-map-image">
+                  <img
+                    src={`/roadd/${filename.replace(/\.jpeg$/i, ".webp")}`}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                    onContextMenu={(event) => event.preventDefault()}
+                  />
+                </span>
+                <span className="roadmap-map-caption">
+                  <strong>{label}</strong>
+                  <span>{caption}</span>
+                </span>
+              </button>
             </article>
           ))}
         </div>
+
+        <dialog
+          ref={roadmapDialogRef}
+          className="roadmap-lightbox"
+          aria-labelledby="roadmap-lightbox-title"
+          onClose={() => setActiveRoadmapMapIndex(null)}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) event.currentTarget.close();
+          }}
+        >
+          {activeMap ? (
+            <>
+              <div className="roadmap-lightbox-heading">
+                <div>
+                  <p className="eyebrow">{activeMap[1]}</p>
+                  <h3 id="roadmap-lightbox-title">{activeMap[2]}</h3>
+                </div>
+                <button
+                  type="button"
+                  className="roadmap-lightbox-close"
+                  onClick={() => roadmapDialogRef.current?.close()}
+                  aria-label="Close roadmap image"
+                  autoFocus
+                >
+                  &times;
+                </button>
+              </div>
+              <div className="roadmap-lightbox-image">
+                <img
+                  src={`/roadd/${activeMap[0].replace(/\.jpeg$/i, ".webp")}`}
+                  alt={`${activeMap[1]}: ${activeMap[2]}`}
+                  draggable={false}
+                />
+              </div>
+              <div className="roadmap-lightbox-controls">
+                <button
+                  type="button"
+                  onClick={() => setActiveRoadmapMapIndex((activeMapIndex + roadmapMaps.length - 1) % roadmapMaps.length)}
+                  aria-label="Previous roadmap image"
+                >
+                  &larr; PREVIOUS
+                </button>
+                <span>{String(activeMapIndex + 1).padStart(2, "0")} / {String(roadmapMaps.length).padStart(2, "0")}</span>
+                <button
+                  type="button"
+                  onClick={() => setActiveRoadmapMapIndex((activeMapIndex + 1) % roadmapMaps.length)}
+                  aria-label="Next roadmap image"
+                >
+                  NEXT &rarr;
+                </button>
+              </div>
+            </>
+          ) : null}
+        </dialog>
       </section>
     );
   }
